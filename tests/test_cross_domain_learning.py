@@ -222,3 +222,15 @@ def test_convergence_engine_transfers_butter_logic_to_dry_goods():
     assert candidate.transfer.confidence_score < 0.5
     assert candidate.related_links == (link,)
     assert candidate.transfer.execution_authorized is False
+
+def test_cost_variance_supports_savings_and_overruns_as_signed_values():
+    observation = CostObservation(
+        mission_family="repeat-task",
+        method_id="method-a",
+        context_fingerprint="same-context",
+        predicted_run_cost=ResourceVector(time_seconds=10, energy_units=8),
+        actual_run_cost=ResourceVector(time_seconds=7, energy_units=9),
+        outcome_verified=True,
+    )
+    assert observation.variance.time_seconds == -3
+    assert observation.variance.energy_units == 1
