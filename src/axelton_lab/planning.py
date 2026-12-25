@@ -205,3 +205,11 @@ def customer_scope_notice(request: ApprovalRequest)->str:
         "Please approve or decline this revised scope before additional work or charges proceed. "
         "No unapproved scope changes or additional charges will be made."
     )
+
+
+def assess_tiers(tiers: tuple[PlanTier, ...], constraints: ConstraintSet) -> tuple[TierAssessment, ...]:
+    """Assess a set of named alternatives against the same constraints."""
+    names = [tier.name for tier in tiers]
+    if len(set(names)) != len(names):
+        raise ValueError("Plan tier names must be unique.")
+    return tuple(assess_tier(tier, constraints) for tier in tiers)
