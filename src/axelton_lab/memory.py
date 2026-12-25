@@ -1,11 +1,11 @@
 """Append-only mission memory indexed by concise, searchable tags."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
 from uuid import uuid4
 
 from .mission import validate_mission_tag
@@ -20,7 +20,7 @@ class MissionMemory:
     evidence_refs: tuple[str, ...] = ()
     validation_status: str = "unvalidated"
     record_id: str = field(default_factory=lambda: str(uuid4()))
-    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "tag", validate_mission_tag(self.tag))

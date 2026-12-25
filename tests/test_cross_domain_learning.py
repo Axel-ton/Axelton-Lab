@@ -1,10 +1,16 @@
 from axelton_lab.concept_index import Concept, ConceptIndex
 from axelton_lab.cost_learning import CostObservation, JsonlCostLedger, ResourceVector
 from axelton_lab.knowledge_links import (
-    KnowledgeLink, KnowledgeLinkIndex, LinkRelation, LinkStatus,
+    KnowledgeLink,
+    KnowledgeLinkIndex,
+    LinkRelation,
+    LinkStatus,
 )
 from axelton_lab.method_transfer import (
-    MethodValidation, ReusableMethod, TransferStatus, evaluate_method_transfer,
+    MethodValidation,
+    ReusableMethod,
+    TransferStatus,
+    evaluate_method_transfer,
 )
 
 

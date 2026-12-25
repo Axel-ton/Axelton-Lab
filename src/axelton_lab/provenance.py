@@ -1,9 +1,9 @@
 """Minimal provenance primitives. These record hashes; they do not prove authorship."""
 
+import json
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
-import json
 
 
 def sha256_bytes(data: bytes) -> str:

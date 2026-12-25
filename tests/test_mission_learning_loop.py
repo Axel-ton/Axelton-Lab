@@ -5,7 +5,13 @@ import pytest
 from axelton_lab.capabilities import CapabilityDescriptor, CapabilityRegistry, CapabilityStatus
 from axelton_lab.knowledge import KnowledgeRetriever, RetrievedDocument
 from axelton_lab.memory import JsonlMissionMemoryStore, MissionMemory
-from axelton_lab.mission import KnowledgeGap, MissionSpec, detect_knowledge_gaps, plan_mission, validate_mission_tag
+from axelton_lab.mission import (
+    KnowledgeGap,
+    MissionSpec,
+    detect_knowledge_gaps,
+    plan_mission,
+    validate_mission_tag,
+)
 
 
 def test_mission_tag_is_limited_to_ten_words():

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from hashlib import sha256
 from typing import Protocol
@@ -23,7 +23,7 @@ class RetrievedDocument:
     source_id: str
     title: str
     content: str
-    retrieved_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    retrieved_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     document_id: str = field(default_factory=lambda: str(uuid4()))
     content_sha256: str = ""
     status: KnowledgeStatus = KnowledgeStatus.UNREVIEWED

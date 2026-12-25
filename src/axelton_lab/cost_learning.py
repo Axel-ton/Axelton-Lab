@@ -1,12 +1,12 @@
 """Comparable, repeat-run cost observations with one-time costs kept separate."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
 import math
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
 from uuid import uuid4
 
 
@@ -37,7 +37,7 @@ class ResourceVector:
             if not math.isfinite(value) or value < 0:
                 raise ValueError(f"{name} must be a finite, non-negative value.")
 
-    def difference(self, other: "ResourceVector") -> ResourceDelta:
+    def difference(self, other: ResourceVector) -> ResourceDelta:
         """Return self minus other as a signed delta."""
         return ResourceDelta(
             time_seconds=self.time_seconds - other.time_seconds,
@@ -47,7 +47,7 @@ class ResourceVector:
         )
 
     @classmethod
-    def average(cls, values: Iterable["ResourceVector"]) -> "ResourceVector":
+    def average(cls, values: Iterable[ResourceVector]) -> ResourceVector:
         items = tuple(values)
         if not items:
             raise ValueError("Cannot average an empty resource collection.")
@@ -71,7 +71,7 @@ class CostObservation:
     discovery_cost: ResourceVector = field(default_factory=ResourceVector)
     setup_cost: ResourceVector = field(default_factory=ResourceVector)
     observation_id: str = field(default_factory=lambda: str(uuid4()))
-    recorded_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def __post_init__(self) -> None:
         if not self.mission_family.strip() or not self.method_id.strip():
