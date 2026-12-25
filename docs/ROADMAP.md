@@ -18,6 +18,10 @@
 - [x] Record source hashes and explicit knowledge review states
 - [x] Append-only JSONL mission memory indexed by tag
 - [x] Capability registry separating discovery, validation, and permission grants
+- [x] Lightweight concept matching with early retrieval threshold
+- [x] Cross-project knowledge links with evidence-backed validation state
+- [x] Provisional method-transfer assessment and heuristic confidence
+- [x] Repeat-cost ledger separating one-time and recurring resources
 - [ ] Connect approved live knowledge providers
 - [ ] Add authenticated memory access controls and concurrent-write safety
 - [ ] Add retrieval ranking, deduplication, and supersession
