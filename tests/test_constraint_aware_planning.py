@@ -97,3 +97,11 @@ def test_multi_tier_assessment_rejects_duplicate_names():
     from axelton_lab.planning import assess_tiers
     with pytest.raises(ValueError,match="unique"):
         assess_tiers((make_tier(),make_tier()),ConstraintSet())
+
+def test_empty_plan_tier_is_unverified():
+    tier=PlanTier(
+        name=TierName.BASIC,outcome="No tasks",meets_acceptance=True,safety_verified=True,
+        quality_notes="",lifecycle_notes="",estimated_resources=ResourceVector(),
+        steps=(),
+    )
+    assert assess_tier(tier,ConstraintSet()).feasibility==Feasibility.UNVERIFIED
