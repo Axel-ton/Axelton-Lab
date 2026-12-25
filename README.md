@@ -66,7 +66,8 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 ├── tests/
 │   ├── test_core.py
 │   ├── test_cross_domain_learning.py
-│   └── test_mission_learning_loop.py
+│   ├── test_mission_learning_loop.py
+│   └── test_constraint_aware_planning.py
 └── pyproject.toml
 ```
 
