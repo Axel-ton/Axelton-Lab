@@ -153,6 +153,8 @@ class TierAssessment:
 
 def assess_tier(tier: PlanTier,constraints: ConstraintSet)->TierAssessment:
     schedule=estimate_schedule(tier.steps)
+    if not tier.steps:
+        return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"A plan tier must contain at least one task step.")
     hard_ok=set(constraints.hard_constraints).issubset(tier.verified_hard_constraints)
     quality_ok=set(constraints.quality_requirements).issubset(tier.verified_quality_requirements)
     if not tier.meets_acceptance or not tier.safety_verified or not hard_ok or not quality_ok:
