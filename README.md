@@ -20,6 +20,7 @@ The repository starts with a small, provider-neutral Python core. It is intentio
 - Reusable-method transfer assessments with a heuristic confidence signal.
 - Repeat-cost observations that separate one-time discovery/setup from recurring work.
 - A convergence engine that connects concept matches, cross-project links, and method-transfer assessments.
+- Constraint-aware resource inspection records, scope reconciliation, dependency-based deadline estimates, plan-tier assessment, and customer notice drafts.
 
 ## Quick start
 
@@ -44,6 +45,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 │   ├── ARCHITECTURE.md
 │   ├── CROSS_DOMAIN_LEARNING.md
 │   ├── MISSION_LEARNING_LOOP.md
+│   ├── CONSTRAINT_AWARE_PLANNING.md
 │   └── ROADMAP.md
 ├── src/axelton_lab/
 │   ├── capabilities.py
@@ -55,6 +57,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 │   ├── memory.py
 │   ├── method_transfer.py
 │   ├── mission.py
+│   ├── planning.py
 │   ├── research_convergence.py
 │   ├── models.py
 │   ├── music.py
@@ -63,7 +66,8 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 ├── tests/
 │   ├── test_core.py
 │   ├── test_cross_domain_learning.py
-│   └── test_mission_learning_loop.py
+│   ├── test_mission_learning_loop.py
+│   └── test_constraint_aware_planning.py
 └── pyproject.toml
 ```
 
@@ -79,11 +83,11 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 8. Resource comparisons use verified, context-matched outcomes and separate units.
 9. Mark capabilities complete only when implementation, tests, and documentation agree.
 
-See [Architecture](docs/ARCHITECTURE.md), [Mission Learning Loop](docs/MISSION_LEARNING_LOOP.md), [Cross-Domain Learning](docs/CROSS_DOMAIN_LEARNING.md), and [Roadmap](docs/ROADMAP.md).
+See [Architecture](docs/ARCHITECTURE.md), [Mission Learning Loop](docs/MISSION_LEARNING_LOOP.md), [Cross-Domain Learning](docs/CROSS_DOMAIN_LEARNING.md), [Constraint-Aware Planning](docs/CONSTRAINT_AWARE_PLANNING.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Current limitations
 
-This increment does not connect to live web search or an LLM provider, execute role agents, install or run discovered tools, provide authenticated approvals, or implement durable concurrent-write locking and semantic search. The JSONL memory and cost stores are application-level append interfaces, not hardened WORM storage. Concept matching is lexical, confidence is heuristic, and no code self-modification is enabled. These require separate design, permission boundaries, and tests.
+This increment does not connect to live web search or an LLM provider, execute role agents, install or run discovered tools, provide authenticated approvals, inspect physical resources automatically, research external benchmarks, or implement durable concurrent-write locking and semantic search. Constraint-aware planning uses supplied inspection observations and declared task-duration ranges; it does not execute work or send customer notices. The JSONL memory and cost stores are application-level append interfaces, not hardened WORM storage. Concept matching is lexical, confidence is heuristic, and no code self-modification is enabled. These require separate design, permission boundaries, and tests.
 
 ## License
 
