@@ -139,6 +139,8 @@ class PlanTier:
     dependencies: tuple[str,...]=()
     exclusions: tuple[str,...]=()
     upgrade_path: str=""
+    verified_hard_constraints: tuple[str,...]=()
+    verified_quality_requirements: tuple[str,...]=()
 
 @dataclass(frozen=True)
 class TierAssessment:
@@ -149,8 +151,10 @@ class TierAssessment:
 
 def assess_tier(tier: PlanTier,constraints: ConstraintSet)->TierAssessment:
     schedule=estimate_schedule(tier.steps)
-    if not tier.meets_acceptance or not tier.safety_verified:
-        return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"Acceptance criteria or safety are unverified.")
+    hard_ok=set(constraints.hard_constraints).issubset(tier.verified_hard_constraints)
+    quality_ok=set(constraints.quality_requirements).issubset(tier.verified_quality_requirements)
+    if not tier.meets_acceptance or not tier.safety_verified or not hard_ok or not quality_ok:
+        return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"Acceptance, safety, hard constraints, or quality requirements are unverified.")
     if constraints.budget_minor_units is not None and tier.estimated_resources.money_minor_units>constraints.budget_minor_units:
         return TierAssessment(tier,schedule,Feasibility.INFEASIBLE,"Estimated monetary cost exceeds the stated budget.")
     if constraints.deadline_seconds is None:
