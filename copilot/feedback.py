@@ -1,5 +1,5 @@
 """Capture user feedback without silently rewriting source records."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 
@@ -8,4 +8,4 @@ class FeedbackRecord:
     subject_id: str
     rating: int | None = None
     comment: str = ""
-    created_at: str = datetime.now(timezone.utc).isoformat()
+    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
