@@ -27,25 +27,36 @@
 - [ ] Add authenticated memory access controls and concurrent-write safety
 - [ ] Add retrieval ranking, deduplication, and supersession
 
-## Phase 2 — Reliable local workflow engine
+## Phase 2 — Constraint-aware planning increment
+- [x] Record inspected resources with explicit condition, fit, and safety status
+- [x] Reconcile expected work against actual required scope
+- [x] Estimate elapsed duration from task dependencies and critical path
+- [x] Assess deadline feasibility without relaxing hard constraints
+- [x] Record outcome-first Basic, Enhanced, and Maximum plan options
+- [x] Generate customer scope-change notice drafts
+- [ ] Authenticate customer approval and bind approval to execution policy
+- [ ] Add empirical benchmark research adapters and source-quality scoring
+- [ ] Add resource inspection integrations with verified provenance
+
+## Phase 3 — Reliable local workflow engine
 - [ ] Explicit workflow lifecycle and state transitions
 - [ ] SQLite persistence and append-only event records
 - [ ] JSON import/export with schema versioning
 - [ ] Idempotency keys and deterministic replay tests
 
-## Phase 3 — Human-AI collaboration
+## Phase 4 — Human-AI collaboration
 - [ ] Provider-neutral model adapter protocol
 - [ ] Prompt and response records with source references
-- [ ] Human review and approval checkpoints
+- [ ] Human review and authenticated approval checkpoints
 - [ ] Cost, rate-limit, and timeout accounting
 
-## Phase 4 — Creative production and metadata
+## Phase 5 — Creative production and metadata
 - [ ] Track/asset catalog and metadata validation rules
 - [ ] Batch metadata intake and export
 - [ ] Rights, contributor, and license fields
 - [ ] Optional distribution-platform adapters
 
-## Phase 5 — Automation and integrations
+## Phase 6 — Automation and integrations
 - [ ] Connector permission model
 - [ ] Dry-run mode and action previews
 - [ ] Audit logs for every external side effect
@@ -53,5 +64,4 @@
 - [ ] InfomercialBot adapter contract and pinned-engine integration
 
 ## Release rule
-
-A roadmap checkbox is marked complete only when code, tests, and documentation support the capability. Tests for this increment are run locally; repository CI status must be checked independently before merge.
+A roadmap checkbox is marked complete only when code, tests, and documentation support the capability. Repository CI status must be checked independently before merge.
