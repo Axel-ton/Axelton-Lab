@@ -1,9 +1,11 @@
 """Constraint-aware scope reconciliation and deadline planning."""
 from __future__ import annotations
+
 import math
 from dataclasses import dataclass, field
 from enum import StrEnum
 from uuid import uuid4
+
 from .cost_learning import ResourceVector
 
 class ResourceCondition(StrEnum):
