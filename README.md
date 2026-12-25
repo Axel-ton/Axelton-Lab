@@ -10,7 +10,11 @@ The repository starts with a small, provider-neutral Python core. It is intentio
 - Draft workflow construction and validation.
 - SHA-256 file hashing and a basic JSON provenance manifest.
 - A descriptive music-track metadata model with basic validation.
-- A minimal command-line entrypoint.
+- Mission tags limited to ten words, preserved alongside the full objective.
+- Knowledge-gap detection and deterministic multi-role prompt construction.
+- Provider-neutral knowledge retrieval contracts with source hashes and explicit review states.
+- Append-only JSONL mission memory indexed by concise tags.
+- A descriptive capability registry that separates discovery, validation, and permission grants.
 - Starter tests and GitHub Actions CI.
 
 ## Quick start
@@ -34,32 +38,39 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 ├── .github/workflows/tests.yml
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── MISSION_LEARNING_LOOP.md
 │   └── ROADMAP.md
 ├── src/axelton_lab/
+│   ├── capabilities.py
 │   ├── cli.py
+│   ├── knowledge.py
+│   ├── memory.py
+│   ├── mission.py
 │   ├── models.py
 │   ├── music.py
 │   ├── provenance.py
 │   └── workflows.py
 ├── tests/
-│   └── test_core.py
+│   ├── test_core.py
+│   └── test_mission_learning_loop.py
 └── pyproject.toml
 ```
 
 ## Design principles
 
-1. Human approval before consequential external actions.
-2. Small, inspectable workflow steps rather than opaque automation.
-3. Preserve source files and record hashes; never confuse a hash with proof of authorship.
-4. Keep AI providers and platform integrations behind adapters.
-5. Do not commit credentials, tokens, or private source assets.
-6. Mark capabilities complete only when implementation, tests, and documentation agree.
+1. The original mission remains the controlling objective.
+2. A concise tag is a retrieval key, never a replacement for the full instruction.
+3. Specialist roles address knowledge gaps; they do not redefine the mission.
+4. Retrieved information is untrusted until reviewed and corroborated.
+5. Capability discovery does not grant installation or execution authority.
+6. Consequential external actions require a separate, explicit authorization layer.
+7. Mark capabilities complete only when implementation, tests, and documentation agree.
 
-See [Architecture](docs/ARCHITECTURE.md) and [Roadmap](docs/ROADMAP.md).
+See [Architecture](docs/ARCHITECTURE.md), [Mission Learning Loop](docs/MISSION_LEARNING_LOOP.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Current limitations
 
-The starter package does not call AI APIs, fine-tune models, upload or distribute music, execute shell commands, or provide persistent workflow storage. Those are possible future integrations and require separate design, permission boundaries, and tests.
+This increment does not connect to live web search or an LLM provider, execute role agents, install or run discovered tools, provide authenticated approvals, or implement durable concurrent-write locking and semantic search. The JSONL memory store is append-only through its application interface, not a hardened WORM storage system. These require separate design, permission boundaries, and tests.
 
 ## License
 
