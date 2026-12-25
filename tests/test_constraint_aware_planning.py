@@ -19,7 +19,7 @@ from axelton_lab.planning import (
 
 
 def test_resource_reuse_requires_fit_and_safety():
-    good=ResourceObservation("rim-1","Existing rim",ResourceCondition.GOOD,True,True)
+    good=ResourceObservation("rim-1","Existing rim",ResourceCondition.GOOD,True,True,("inspection:rim-1",))
     unknown=ResourceObservation("rim-2","Uninspected rim")
     unsafe=ResourceObservation("rim-3","Rim",ResourceCondition.GOOD,True,False)
     assert good.reusable
@@ -30,7 +30,7 @@ def test_scope_delta_omits_unneeded_steps_and_finds_added_work():
     delta=reconcile_scope(
         ("remove tire from rim","mount replacement tire","balance wheel"),
         ("inspect rim","mount replacement tire","balance wheel"),
-        (ResourceObservation("rim-1","Rim",ResourceCondition.GOOD,True,True),),
+        (ResourceObservation("rim-1","Rim",ResourceCondition.GOOD,True,True,("inspection:rim-1",)),),
     )
     assert delta==ScopeDelta(
         omitted_steps=("remove tire from rim",),added_steps=("inspect rim",),
@@ -58,6 +58,7 @@ def make_tier(minimum=5,maximum=8,safe=True,accepted=True,cost=100):
         lifecycle_notes="Service life requires verification",
         estimated_resources=ResourceVector(money_minor_units=cost),
         steps=(TaskStep("work","Complete work",minimum,maximum),),
+        verification_refs=("evidence:acceptance-and-safety",),
     )
 
 def test_deadline_assessment_has_four_states():
@@ -90,7 +91,8 @@ def test_hard_and_quality_constraints_must_be_explicitly_verified():
     verified=PlanTier(
         **{**tier.__dict__,
            "verified_hard_constraints":("no structural damage",),
-           "verified_quality_requirements":("manufacturer specification met",)}
+           "verified_quality_requirements":("manufacturer specification met",),
+           "verification_refs":("evidence:verified-constraints",)}
     )
     assert assess_tier(verified,constraints).feasibility==Feasibility.FEASIBLE
 
@@ -106,3 +108,7 @@ def test_empty_plan_tier_is_unverified():
         steps=(),
     )
     assert assess_tier(tier,ConstraintSet()).feasibility==Feasibility.UNVERIFIED
+
+def test_resource_reuse_requires_evidence_reference():
+    no_evidence=ResourceObservation("rim-4","Inspected rim",ResourceCondition.GOOD,True,True)
+    assert not no_evidence.reusable
