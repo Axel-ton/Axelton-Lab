@@ -67,3 +67,22 @@ def test_customer_notice_is_draft_and_requests_approval():
     notice=customer_scope_notice(request)
     assert "Please approve or decline" in notice
     assert "No unapproved scope changes" in notice
+
+def test_hard_and_quality_constraints_must_be_explicitly_verified():
+    constraints=ConstraintSet(
+        hard_constraints=("no structural damage",),
+        quality_requirements=("manufacturer specification met",),
+    )
+    tier=make_tier()
+    assert assess_tier(tier,constraints).feasibility==Feasibility.UNVERIFIED
+    verified=PlanTier(
+        **{**tier.__dict__,
+           "verified_hard_constraints":("no structural damage",),
+           "verified_quality_requirements":("manufacturer specification met",)}
+    )
+    assert assess_tier(verified,constraints).feasibility==Feasibility.FEASIBLE
+
+def test_multi_tier_assessment_rejects_duplicate_names():
+    from axelton_lab.planning import assess_tiers
+    with pytest.raises(ValueError,match="unique"):
+        assess_tiers((make_tier(),make_tier()),ConstraintSet())
