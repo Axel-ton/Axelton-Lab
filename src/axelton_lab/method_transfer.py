@@ -1,9 +1,9 @@
 """Evaluate whether a reusable method may be proposed in a new domain."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import StrEnum
-from collections.abc import Mapping
 from uuid import uuid4
 
 
@@ -51,6 +51,7 @@ class TransferAssessment:
     status: TransferStatus
     matched_concepts: tuple[str, ...]
     missing_concepts: tuple[str, ...]
+    not_checked_concepts: tuple[str, ...]
     missing_context: tuple[str, ...]
     confidence_score: float
     confidence_is_heuristic: bool
@@ -73,13 +74,19 @@ def evaluate_method_transfer(
     *,
     mission_concepts: set[str],
     known_context: Mapping[str, str],
+    unassessed_concepts: set[str] | None = None,
     minimum_matches: int = 2,
 ) -> TransferAssessment:
     """Score fit heuristically; confidence informs review but never grants authority."""
     required = tuple(dict.fromkeys(method.concept_ids))
     threshold = min(max(minimum_matches, 1), len(required))
+    unassessed = unassessed_concepts or set()
     matched = tuple(item for item in required if item in mission_concepts)
-    missing_concepts = tuple(item for item in required if item not in mission_concepts)
+    not_checked = tuple(item for item in required if item in unassessed and item not in matched)
+    missing_concepts = tuple(
+        item for item in required
+        if item not in mission_concepts and item not in unassessed
+    )
     missing_context = tuple(
         key for key in method.required_context
         if not str(known_context.get(key, "")).strip()
@@ -117,6 +124,7 @@ def evaluate_method_transfer(
         status=status,
         matched_concepts=matched,
         missing_concepts=missing_concepts,
+        not_checked_concepts=not_checked,
         missing_context=missing_context,
         confidence_score=score,
         confidence_is_heuristic=True,

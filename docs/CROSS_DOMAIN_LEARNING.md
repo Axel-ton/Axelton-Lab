@@ -43,6 +43,12 @@ Only verified runs with the same mission family, method, and context fingerprint
 
 The summary reports first, latest, and average verified recurring cost, plus first-to-latest resource differences. Discovery and setup costs remain separate so one-time work is not charged again on every repetition.
 
+## Integrated retrieval flow
+
+`ResearchConvergenceEngine` connects the concept index, cross-project link index, and reusable-method evaluator. For each stored method, it stops concept matching when the configured threshold is met, preserves unchecked concepts as unchecked, retrieves related project links, and produces a transfer assessment. Candidates are ranked by the heuristic confidence signal; a low score does not suppress retrieval. The engine returns proposals only and has no execution interface.
+
+The butter-to-rice example is a test fixture: a method learned in a butter-storage research context can be retrieved for rice in a pantry because the shared concepts (object and location) match. Storage-specific context is still evaluated separately.
+
 ## Current limits
 
 - Matching is exact normalized alias matching, not semantic search.

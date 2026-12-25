@@ -22,6 +22,7 @@
 - [x] Cross-project knowledge links with evidence-backed validation state
 - [x] Provisional method-transfer assessment and heuristic confidence
 - [x] Repeat-cost ledger separating one-time and recurring resources
+- [x] Convergence engine connecting concept retrieval, project links, and method transfer
 - [ ] Connect approved live knowledge providers
 - [ ] Add authenticated memory access controls and concurrent-write safety
 - [ ] Add retrieval ranking, deduplication, and supersession

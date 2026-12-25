@@ -19,6 +19,7 @@ The repository starts with a small, provider-neutral Python core. It is intentio
 - Cross-project knowledge links with provenance and validation states.
 - Reusable-method transfer assessments with a heuristic confidence signal.
 - Repeat-cost observations that separate one-time discovery/setup from recurring work.
+- A convergence engine that connects concept matches, cross-project links, and method-transfer assessments.
 
 ## Quick start
 
@@ -54,6 +55,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 │   ├── memory.py
 │   ├── method_transfer.py
 │   ├── mission.py
+│   ├── research_convergence.py
 │   ├── models.py
 │   ├── music.py
 │   ├── provenance.py

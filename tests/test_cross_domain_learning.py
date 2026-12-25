@@ -176,3 +176,49 @@ def test_cost_vector_rejects_negative_or_non_finite_values():
         ResourceVector(energy_units=-1)
     with pytest.raises(ValueError, match="finite, non-negative"):
         ResourceVector(time_seconds=float("inf"))
+
+def test_convergence_engine_transfers_butter_logic_to_dry_goods():
+    from axelton_lab.research_convergence import ResearchConvergenceEngine
+
+    concepts = ConceptIndex([
+        Concept("object", "object", ("butter", "rice", "product", "item")),
+        Concept("location", "location", ("pantry", "refrigerator", "shelf")),
+        Concept("storage", "storage", ("dry storage", "cold storage")),
+        Concept("retrieval", "retrieval", ("find", "locate", "retrieve")),
+        Concept("cost", "cost", ("energy", "time", "effort")),
+    ])
+    method = ReusableMethod(
+        title="Locate a stored household item",
+        source_project="butter-research",
+        concept_ids=("object", "location", "storage", "retrieval", "cost"),
+        steps=("Identify the item.", "Use its last confirmed storage location."),
+        required_context=("storage_type",),
+        validation=MethodValidation.REVIEWED,
+    )
+    links = KnowledgeLinkIndex()
+    link = KnowledgeLink(
+        source_project="butter-research",
+        source_concept_id="object",
+        target_project="dry-goods-research",
+        target_concept_id="pantry-item",
+        relation=LinkRelation.SHARED_CONCEPT,
+    )
+    links.add(link)
+    engine = ResearchConvergenceEngine(
+        concept_index=concepts, knowledge_links=links, methods=(method,)
+    )
+
+    candidates = engine.find_candidates(
+        "Locate rice in the pantry.",
+        known_context={"storage_type": "dry"},
+        minimum_matches=2,
+    )
+    assert len(candidates) == 1
+    candidate = candidates[0]
+    assert candidate.method.source_project == "butter-research"
+    assert candidate.concept_match.matched_concepts == ("object", "location")
+    assert candidate.transfer.not_checked_concepts == ("storage", "retrieval", "cost")
+    assert candidate.transfer.can_propose is True
+    assert candidate.transfer.confidence_score < 0.5
+    assert candidate.related_links == (link,)
+    assert candidate.transfer.execution_authorized is False
