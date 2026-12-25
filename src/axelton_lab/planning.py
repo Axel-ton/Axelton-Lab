@@ -29,7 +29,7 @@ class ResourceObservation:
             raise ValueError("A resource observation requires an ID and description.")
     @property
     def reusable(self)->bool:
-        return self.condition==ResourceCondition.GOOD and self.fit_for_requirement is True and self.safety_verified
+        return (self.condition==ResourceCondition.GOOD and self.fit_for_requirement is True and self.safety_verified and bool(self.evidence_refs))
 
 @dataclass(frozen=True)
 class ConstraintSet:
@@ -144,6 +144,7 @@ class PlanTier:
     upgrade_path: str=""
     verified_hard_constraints: tuple[str,...]=()
     verified_quality_requirements: tuple[str,...]=()
+    verification_refs: tuple[str,...]=()
 
 @dataclass(frozen=True)
 class TierAssessment:
@@ -158,8 +159,9 @@ def assess_tier(tier: PlanTier,constraints: ConstraintSet)->TierAssessment:
         return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"A plan tier must contain at least one task step.")
     hard_ok=set(constraints.hard_constraints).issubset(tier.verified_hard_constraints)
     quality_ok=set(constraints.quality_requirements).issubset(tier.verified_quality_requirements)
-    if not tier.meets_acceptance or not tier.safety_verified or not hard_ok or not quality_ok:
-        return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"Acceptance, safety, hard constraints, or quality requirements are unverified.")
+    evidence_ok=bool(tier.verification_refs)
+    if not tier.meets_acceptance or not tier.safety_verified or not hard_ok or not quality_ok or not evidence_ok:
+        return TierAssessment(tier,schedule,Feasibility.UNVERIFIED,"Acceptance, safety, hard constraints, quality requirements, or supporting evidence are unverified.")
     if constraints.budget_minor_units is not None and tier.estimated_resources.money_minor_units>constraints.budget_minor_units:
         return TierAssessment(tier,schedule,Feasibility.INFEASIBLE,"Estimated monetary cost exceeds the stated budget.")
     if constraints.deadline_seconds is None:
