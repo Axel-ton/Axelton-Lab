@@ -1,7 +1,7 @@
 from axelton_lab.models import MicroAction
+from axelton_lab.music import TrackMetadata, validate_track
 from axelton_lab.provenance import sha256_bytes
 from axelton_lab.workflows import create_workflow, validate_workflow
-from axelton_lab.music import TrackMetadata, validate_track
 
 
 def test_workflow_accepts_nonempty_action_list():
