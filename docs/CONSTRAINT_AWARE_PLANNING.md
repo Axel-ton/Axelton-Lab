@@ -25,7 +25,7 @@ Each task has a minimum and maximum duration and explicit dependencies. The sche
 - infeasible when even its optimistic estimate misses;
 - unverified when acceptance or safety has not been verified.
 
-Hard safety, legal, quality, and compliance constraints are not traded away to meet a deadline. A conditional estimate is not a delivery promise.
+Hard safety, legal, quality, and compliance constraints are not traded away to meet a deadline. The caller must explicitly list required hard and quality constraints, and each plan tier must list the matching verified constraints; missing verification produces an unverified assessment. A conditional estimate is not a delivery promise.
 
 ## Scope and approval boundary
 A scope delta distinguishes omitted, added, and unchanged work. The notice generator produces text for human review; it does not send messages. Approval records are data structures, not authenticated approvals. Generating a notice does not authorize additional work or charges.
