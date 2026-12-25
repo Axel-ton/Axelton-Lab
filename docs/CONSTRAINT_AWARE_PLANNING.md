@@ -16,7 +16,7 @@ Plan the requested outcome against inspected conditions. Do not assume every ste
 10. Verify the delivered outcome against the original acceptance criteria.
 
 ## Resource reuse rule
-A resource is a reuse candidate only when its condition is good, compatibility is explicitly true, and safety verification is complete. Unknown or incomplete inspection is not approval to reuse. A candidate still requires domain-specific acceptance checks.
+A resource is a reuse candidate only when its condition is good, compatibility is explicitly true, safety verification is complete, and at least one inspection evidence reference is recorded. Plan-tier acceptance, safety, and declared constraint claims also require supporting verification references. Unknown or incomplete inspection is not approval to reuse. A candidate still requires domain-specific acceptance checks.
 
 ## Deadline model
 Each task has a minimum and maximum duration and explicit dependencies. The schedule estimate uses the longest dependency path rather than adding every task duration. This assumes independent tasks can run concurrently; if staffing, equipment, or access limits prevent that, model those limits as dependencies. Empty plans are unverified. A plan is:
