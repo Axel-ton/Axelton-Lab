@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from .cost_learning import ResourceVector
 
+
 class ResourceCondition(StrEnum):
     UNKNOWN="unknown"
     GOOD="good"
