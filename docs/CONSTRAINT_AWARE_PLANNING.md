@@ -19,7 +19,7 @@ Plan the requested outcome against inspected conditions. Do not assume every ste
 A resource is a reuse candidate only when its condition is good, compatibility is explicitly true, and safety verification is complete. Unknown or incomplete inspection is not approval to reuse. A candidate still requires domain-specific acceptance checks.
 
 ## Deadline model
-Each task has a minimum and maximum duration and explicit dependencies. The schedule estimate uses the longest dependency path rather than adding every task duration. A plan is:
+Each task has a minimum and maximum duration and explicit dependencies. The schedule estimate uses the longest dependency path rather than adding every task duration. This assumes independent tasks can run concurrently; if staffing, equipment, or access limits prevent that, model those limits as dependencies. Empty plans are unverified. A plan is:
 - feasible when its conservative estimate fits the deadline;
 - conditional when only its optimistic estimate fits;
 - infeasible when even its optimistic estimate misses;
