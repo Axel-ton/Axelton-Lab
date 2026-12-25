@@ -1,9 +1,20 @@
 import pytest
+
 from axelton_lab.cost_learning import ResourceVector
 from axelton_lab.planning import (
-    ApprovalRequest, ConstraintSet, Feasibility, PlanTier, ResourceCondition,
-    ResourceObservation, ScopeDelta, TaskStep, TierName, assess_tier,
-    customer_scope_notice, estimate_schedule, reconcile_scope,
+    ApprovalRequest,
+    ConstraintSet,
+    Feasibility,
+    PlanTier,
+    ResourceCondition,
+    ResourceObservation,
+    ScopeDelta,
+    TaskStep,
+    TierName,
+    assess_tier,
+    customer_scope_notice,
+    estimate_schedule,
+    reconcile_scope,
 )
 
 def test_resource_reuse_requires_fit_and_safety():
