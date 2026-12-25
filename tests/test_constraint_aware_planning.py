@@ -17,6 +17,7 @@ from axelton_lab.planning import (
     reconcile_scope,
 )
 
+
 def test_resource_reuse_requires_fit_and_safety():
     good=ResourceObservation("rim-1","Existing rim",ResourceCondition.GOOD,True,True)
     unknown=ResourceObservation("rim-2","Uninspected rim")
