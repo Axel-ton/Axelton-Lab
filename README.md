@@ -45,6 +45,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 │   ├── ARCHITECTURE.md
 │   ├── CROSS_DOMAIN_LEARNING.md
 │   ├── MISSION_LEARNING_LOOP.md
+│   ├── CONSTRAINT_AWARE_PLANNING.md
 │   └── ROADMAP.md
 ├── src/axelton_lab/
 │   ├── capabilities.py
@@ -56,6 +57,7 @@ On Windows, activate the virtual environment with `.venv\\Scripts\\activate`.
 │   ├── memory.py
 │   ├── method_transfer.py
 │   ├── mission.py
+│   ├── planning.py
 │   ├── research_convergence.py
 │   ├── models.py
 │   ├── music.py
