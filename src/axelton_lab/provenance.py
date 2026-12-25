@@ -3,7 +3,6 @@
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Any
 import json
 
 
