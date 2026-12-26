@@ -67,7 +67,7 @@ def test_missing_dependencies_are_reported():
 
 @pytest.mark.parametrize(
     "path",
-    ["../secret.txt", "/absolute.txt", "C:/secret.txt", "a\\\\b.txt", "a/../b.txt"],
+    ["../secret.txt", "/absolute.txt", "C:/secret.txt", "a\\\\b.txt", "a/../b.txt", "."],
 )
 def test_unsafe_paths_are_rejected(path):
     with pytest.raises(ValueError):
@@ -77,3 +77,8 @@ def test_unsafe_paths_are_rejected(path):
 def test_duplicate_requirements_are_rejected():
     with pytest.raises(ValueError, match="Duplicate artifact requirement"):
         analyze_project_gaps([ArtifactRequirement("README.md"), ArtifactRequirement("README.md")], [])
+
+
+def test_self_dependency_is_rejected():
+    with pytest.raises(ValueError, match="cannot depend on itself"):
+        analyze_project_gaps([ArtifactRequirement("src/app.py", depends_on=("src/app.py",))], [])
