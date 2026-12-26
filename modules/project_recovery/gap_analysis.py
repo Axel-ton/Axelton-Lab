@@ -77,7 +77,7 @@ def _validate_relative_path(value: str) -> str:
     if "\\" in value:
         raise ValueError("Use forward slashes in manifest paths.")
     path = PurePosixPath(value)
-    if path.is_absolute() or any(part in {"", ".", ".."} for part in path.parts):
+    if path.is_absolute() or path.as_posix() in {".", ".."} or any(part in {"", ".", ".."} for part in path.parts):
         raise ValueError(f"Unsafe or non-canonical relative path: {value!r}")
     if path.as_posix() != value:
         raise ValueError(f"Artifact path is not canonical: {value!r}")
@@ -114,6 +114,8 @@ def analyze_project_gaps(
     for requirement in requirement_list:
         if not isinstance(requirement, ArtifactRequirement):
             raise TypeError("requirements must contain ArtifactRequirement instances.")
+        if not isinstance(requirement.required, bool):
+            raise TypeError("required must be a boolean.")
         path = _validate_relative_path(requirement.path)
         if path in by_path:
             raise ValueError(f"Duplicate artifact requirement: {path}")
@@ -124,6 +126,8 @@ def analyze_project_gaps(
         dependencies = tuple(_validate_relative_path(dep) for dep in requirement.depends_on)
         if len(set(dependencies)) != len(dependencies):
             raise ValueError(f"Duplicate dependencies for {path}")
+        if path in dependencies:
+            raise ValueError(f"An artifact cannot depend on itself: {path}")
         by_path[path] = requirement
 
     items: list[GapItem] = []
