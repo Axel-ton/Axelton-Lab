@@ -17,15 +17,15 @@ Axelton Lab is designed to help a person turn a goal into small, reviewable acti
 
 - `core/` — orchestration, task lifecycle, context, and workflow state.
 - `copilot/` — intent parsing, micro-actions, recommendations, and feedback.
-- `modules/` — creativity, music, metadata, and productivity boundaries.
+- `modules/` — creativity, music, metadata, productivity, and evidence-driven project gap analysis.
 - `integrations/` — provider-neutral AI and external-service contracts.
 - `data/` — record schemas and storage interfaces.
 - `security/` — permission checks, secret-handling policy, and audit events.
-- `tests/` — initial behavior and permission tests.
-- `docs/` — architecture and security baseline.
+- `tests/` — behavior and permission tests.
+- `docs/` — architecture, security baseline, and project gap analysis.
 - `scripts/` — reviewed developer and maintenance scripts.
 
-See [Architecture](docs/architecture.md) and [Security Baseline](docs/security-baseline.md).
+See [Architecture](docs/architecture.md), [Security Baseline](docs/security-baseline.md), and [Project Gap Analysis](docs/project-gap-analysis.md).
 
 ## Quick start
 
