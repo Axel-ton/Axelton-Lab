@@ -1,0 +1,48 @@
+schema_version: "1.0.0"
+project:
+  id: "CEI"
+  name: "Creator Economic Infrastructure"
+  status: "architecture_bootstrap"
+  implementation_status: "documentation_only"
+  initial_term_months: 12
+  long_term_minimum_years: 5
+
+commercial_baseline:
+  creator_allocation_percent: 70
+  operating_rights_retainment_allocation_percent: 30
+  operating_allocation_is_automatic_profit: false
+  bare_cost_policy: "actual_documented_eligible_cost_no_undisclosed_markup"
+  remaining_operating_allocation_destination: "royalties_pool"
+  distribution_adjustments: "separately_itemized_contract_defined"
+  advertising_adjustments: "separately_itemized_contract_defined"
+  ownership_transfer_by_payment: false
+  renewal_is_automatic: false
+
+modules:
+  - { id: "CEI-01", name: "Initial Operating Agreement", purpose: "Establish initial 12-month relationship, scope, obligations, approvals.", status: "specified" }
+  - { id: "CEI-02", name: "70/30 Allocation Model", purpose: "Calculate creator and operating allocations using a contract-defined revenue base.", status: "specified" }
+  - { id: "CEI-03", name: "Rights Retainment", purpose: "Preserve creator ownership and track limited authorized usage permissions.", status: "specified" }
+  - { id: "CEI-04", name: "Bare-Cost Accounting", purpose: "Apply actual eligible documented costs without markup or duplicate deduction.", status: "specified" }
+  - { id: "CEI-05", name: "Royalties Pool", purpose: "Track remaining operating allocation and approved beneficiaries/obligations.", status: "specified" }
+  - { id: "CEI-06", name: "Distribution Adjustments", purpose: "Record distribution-related adjustments separately under approved terms.", status: "specified" }
+  - { id: "CEI-07", name: "Advertising Adjustments", purpose: "Record advertising-related adjustments separately under approved terms.", status: "specified" }
+  - { id: "CEI-08", name: "Performance Evaluation", purpose: "Measure agreed outputs, quality, costs, and economic outcomes.", status: "specified" }
+  - { id: "CEI-09", name: "Continuation Decision", purpose: "Support mutually authorized MATCH, DISCOUNT, or DISCONTINUE outcomes.", status: "specified" }
+  - { id: "CEI-10", name: "Annual Renewal", purpose: "Trigger formal review after 12 months; no silent renewal.", status: "specified" }
+  - { id: "CEI-11", name: "Long-Term Agreements", purpose: "Create separately negotiated agreements with minimum five-year terms.", status: "specified" }
+  - { id: "CEI-12", name: "Management Automation", purpose: "Automate repeatable administration while preserving human authority.", status: "specified" }
+  - { id: "CEI-13", name: "Economic Reporting", purpose: "Produce itemized statements, reconciliations, cost metrics, payout status.", status: "specified" }
+  - { id: "CEI-14", name: "Smart Contract Engine", purpose: "Enforce approved agreement states, allocation parameters, approvals, events.", status: "specified" }
+  - { id: "CEI-15", name: "Universal Asset Integration", purpose: "Bind agreements and operations to stable asset IDs, versions, manifests, evidence.", status: "specified" }
+  - { id: "CEI-16", name: "Verification and Audit", purpose: "Verify records, calculations, approvals, settlement without overstating legal proof.", status: "specified" }
+  - { id: "CEI-17", name: "Human Oversight", purpose: "Require accountable human approval for contracts, rights, disputed costs, payouts, disputes.", status: "specified" }
+
+open_design_gates:
+  - "Define exact revenue calculation base."
+  - "Define eligible bare-cost categories, budgets, and approval thresholds."
+  - "Define royalties-pool beneficiaries and payout formula."
+  - "Define whether distribution and advertising adjustments are deducted from pool or before pool funding."
+  - "Define taxes, refunds, chargebacks, reserves, and negative-balance handling."
+  - "Define review metrics, review date, and notice period."
+  - "Complete legal review for governing law, rights grants, and termination."
+  - "Select chain, token, custody model, and external evidence/oracle process."

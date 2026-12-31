@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axelton-lab.example/schemas/cei-operation-receipt.schema.json",
+  "title": "Creator Economic Infrastructure Operation Receipt",
+  "description": "Machine-readable receipt for agreement, accounting, review, rights, or settlement operations. A receipt records reported state; it does not independently prove legal ownership or off-chain truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "operation_id", "operation_type", "agreement_id", "agreement_version", "status", "timestamp"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "operation_id": { "type": "string", "minLength": 1 },
+    "operation_type": {
+      "type": "string",
+      "enum": ["AGREEMENT_PROPOSED", "AGREEMENT_APPROVED", "AGREEMENT_ACTIVATED", "REVENUE_RECORDED", "BARE_COST_RECORDED", "BARE_COST_APPROVED", "DISTRIBUTION_ADJUSTMENT_RECORDED", "ADVERTISING_ADJUSTMENT_RECORDED", "PERIOD_RECONCILED", "REVIEW_OPENED", "REVIEW_DECISION_SUBMITTED", "TERMS_RENEWED", "LONG_TERM_AGREEMENT_CREATED", "RIGHTS_PERMISSION_RECORDED", "PAYOUT_AUTHORIZED", "PAYOUT_SETTLED", "PAYOUT_FAILED", "AGREEMENT_DISCONTINUED", "AGREEMENT_EXPIRED"]
+    },
+    "agreement_id": { "type": "string", "minLength": 1 },
+    "agreement_version": { "type": "integer", "minimum": 1 },
+    "asset_id": { "type": ["string", "null"] },
+    "asset_version": { "type": ["string", "null"] },
+    "initiating_party_ref": { "type": ["string", "null"] },
+    "operation_type_detail": { "type": ["string", "null"] },
+    "amount_minor_units": { "type": ["integer", "null"], "minimum": 0 },
+    "currency": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+    "allocation_bps": { "type": ["integer", "null"], "minimum": 0, "maximum": 10000 },
+    "evidence_refs": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "transaction": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "chain_id": { "type": ["integer", "null"], "minimum": 1 },
+        "transaction_hash": { "type": ["string", "null"] },
+        "confirmed": { "type": "boolean" },
+        "confirmations": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "RECORDED", "RECONCILED", "SETTLED", "FAILED", "DISPUTED", "EXPIRED"] },
+    "verification_status": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "INSUFFICIENT_EVIDENCE", "CONFLICTING_EVIDENCE"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "next_action": { "type": ["string", "null"] },
+    "previous_event_id": { "type": ["string", "null"] }
+  }
+}
