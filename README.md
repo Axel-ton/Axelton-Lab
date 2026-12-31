@@ -9,7 +9,7 @@ I have been steadily organizing, refining, documenting, and advancing this work 
 **Areas of focus:** AI workflow engineering · software integrity and verification · evidence/provenance systems · applied research · creative technology.
 
 **Business inquiries:** [LilTundraOfficial@proton.me](mailto:LilTundraOfficial@proton.me)  
-**Portfolio:** [Projects and maturity overview](PORTFOLIO.md) · [Commercial engagement](COMMERCIAL_ENGAGEMENT.md)
+**Portfolio:** [Projects and maturity overview](PORTFOLIO.md) · [Project status and evidence matrix](PROJECT_STATUS.md) · [Commercial engagement](COMMERCIAL_ENGAGEMENT.md)
 
 ---
 
@@ -23,6 +23,7 @@ Axelton Lab is a development workspace for bounded, reviewable AI workflows. It 
 
 - [Founder profile and professional overview](PROFILE.md)
 - [Explore the GIGG LLC portfolio](PORTFOLIO.md)
+- [Project status and evidence matrix](PROJECT_STATUS.md)
 - [Commercial licensing and partnership inquiries](COMMERCIAL_ENGAGEMENT.md)
 
 > The portfolio is founder-originated and organized under the GIGG LLC business umbrella. Legal ownership and permissions are confirmed asset by asset; existing licenses and third-party rights remain in force.
@@ -32,7 +33,7 @@ Axelton Lab is a development workspace for bounded, reviewable AI workflows. It 
 **Status:** Early scaffold / development prototype  
 **Production readiness:** Not established  
 **Target runtime:** Python 3.11+  
-**Verification:** Test suite exists; current pass status has not been verified in this documentation update.
+**Verification:** Independent execution-verification engine is proposed on [draft PR #5](https://github.com/Axel-ton/Axelton-Lab/pull/5). Its configured GitHub Actions workflow passed for commit `7e75eb28af64eb427389820f33d11d8d9e2a00ea`; the feature is not merged into the default branch.
 
 ## What it is designed to do
 
