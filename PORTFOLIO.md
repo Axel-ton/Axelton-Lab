@@ -27,19 +27,19 @@ This page is a portfolio guide—not a representation that every listed concept 
 | Digital media showcase | [Astonishing Swan](https://github.com/Axel-ton/astonishing-swan-236d1c) | Static media showcase and archive implementation. |
 | Artist and world-building | [Lil Tundra World](https://github.com/Axel-ton/Lil-Tundra-World) | Early creative-world and artist-platform concept. |
 
-## How to evaluate the portfolio
+## Project maturity and evidence
 
-Projects are at different stages. A repository README is a project brief, not proof of a working product. Before relying on a capability, review its implementation, dependencies, test results, security posture, and deployment evidence.
+The [Project Status and Evidence Matrix](PROJECT_STATUS.md) gives a repository-by-repository view of the evidence reviewed, known limitations, and next proof required. It is a documentation-level assessment, not a full source-code, security, legal-title, or deployment audit.
 
 Use these evidence labels when discussing project maturity:
 
 - **Documented** — described in project materials.
-- **Implemented** — corresponding code or assets exist in the repository.
-- **Tested** — repeatable test evidence is available for the stated scope.
-- **Demonstrated** — a reproducible demonstration has been reviewed.
+- **Implementation present** — corresponding code or assets exist; correctness is not implied.
+- **CI-tested** — a named automated workflow completed successfully for a specific commit.
+- **Demonstrated** — a repeatable demonstration has been run and its result captured.
 - **Production-validated** — operational, security, and support requirements have been independently assessed.
 
-No project should be described at a higher evidence level than its artifacts support.
+No project should be described at a higher evidence level than its artifacts support. A successful CI run does not establish production readiness.
 
 ## Commercial engagement
 
