@@ -1,8 +1,15 @@
 # Axelton Lab
 
-**Human-directed AI copilot primitives for bounded, reviewable workflows.**
+**Human-directed AI workflow engineering and applied technology concepts.**  
+**Founder-originated portfolio:** Eric Wesley Axelton  
+**Business umbrella:** Get-It, Got It, Gone! LLC (GIGG LLC)
 
-Axelton Lab is a modular development workspace for turning user goals into small, understandable actions across productivity, creative work, and controlled automation. It is designed around explicit authority boundaries: recommendations and drafts are not execution permission.
+Axelton Lab is a development workspace for bounded, reviewable AI workflows. It is also the technical anchor for a broader portfolio spanning agent systems, evidence and provenance, creative technology, and applied research.
+
+- [Explore the GIGG LLC portfolio](PORTFOLIO.md)
+- [Commercial licensing and partnership inquiries](COMMERCIAL_ENGAGEMENT.md)
+
+> The portfolio is founder-originated and organized under the GIGG LLC business umbrella. Legal ownership and permissions are confirmed asset by asset; existing licenses and third-party rights remain in force.
 
 ## Project status
 
