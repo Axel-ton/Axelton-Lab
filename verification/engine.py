@@ -67,7 +67,7 @@ def verify_record(record: dict[str, Any], evidence_root: str | Path = ".") -> Ve
         findings.append(_finding("UNSUPPORTED_SCHEMA", "schema_version must equal 1"))
 
     outcome = record.get("outcome", "unknown")
-    if outcome not in _ALLOWED_OUTCOMES:
+    if not isinstance(outcome, str) or outcome not in _ALLOWED_OUTCOMES:
         findings.append(_finding("INVALID_OUTCOME", "outcome must be success, failure, partial, or unknown"))
         outcome = "unknown"
 
@@ -82,8 +82,13 @@ def verify_record(record: dict[str, Any], evidence_root: str | Path = ".") -> Ve
 
     passed = 0
     for index, assertion in enumerate(assertions):
-        if not isinstance(assertion, dict) or not isinstance(assertion.get("passed"), bool):
-            findings.append(_finding("INVALID_ASSERTION", f"assertions[{index}] must contain a boolean passed field"))
+        if (
+            not isinstance(assertion, dict)
+            or not isinstance(assertion.get("id"), str)
+            or not assertion["id"].strip()
+            or not isinstance(assertion.get("passed"), bool)
+        ):
+            findings.append(_finding("INVALID_ASSERTION", f"assertions[{index}] must contain a non-empty id and boolean passed field"))
             continue
         if assertion["passed"]:
             passed += 1
