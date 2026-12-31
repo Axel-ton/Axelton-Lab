@@ -12,12 +12,15 @@ license = { text = "MIT" }
 authors = [{ name = "Axelton Lab" }]
 classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Operating System :: OS Independent"]
 
+[project.scripts]
+axelton-verify = "verification.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["core*", "copilot*", "modules*", "integrations*", "data*", "security*"]
+include = ["core*", "copilot*", "modules*", "integrations*", "data*", "security*", "verification*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
