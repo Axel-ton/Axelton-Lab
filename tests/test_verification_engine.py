@@ -13,7 +13,7 @@ def make_record(tmp_path):
         "task_id": "task-001",
         "action": "generate-report",
         "outcome": "success",
-        "assertions": [{"id": "output-exists", "passed": True}],
+        "assertions": [{"id": "output-exists", "expected": True, "observed": True, "passed": True}],
         "evidence": [{
             "path": "result.txt",
             "sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
@@ -26,6 +26,14 @@ def test_complete_record_is_verified(tmp_path):
     assert report.status == "VERIFIED"
     assert report.assertions_passed == 1
     assert report.evidence_verified == 1
+
+
+def test_assertion_claim_is_recomputed(tmp_path):
+    record = make_record(tmp_path)
+    record["assertions"][0].update(expected="complete", observed="partial", passed=True)
+    report = verify_record(record, tmp_path)
+    assert report.status == "FAILED"
+    assert any(item["code"] == "ASSERTION_RESULT_MISMATCH" for item in report.findings)
 
 
 def test_missing_evidence_is_unverified(tmp_path):
