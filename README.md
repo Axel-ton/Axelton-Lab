@@ -57,6 +57,8 @@ These are design goals. Individual capabilities should be considered implemented
 - `integrations/` — external-service boundaries.
 - `data/` — data structures and storage interfaces.
 - `security/` — permission and audit controls.
+- `verification/` — independent execution-record and evidence verification.
+- `schemas/` — versioned machine-readable contracts.
 - `tests/` — unit tests.
 - `docs/` — architecture and security baseline.
 - `scripts/` — developer utilities.
@@ -88,7 +90,11 @@ Review configuration and scripts before execution. No production database, AI pr
 - Task proposals, approvals, execution results, and failures should be auditable.
 - A passing unit test suite is not a security certification.
 
-See [Architecture](docs/architecture.md) and [Security Baseline](docs/security-baseline.md).
+See [Architecture](docs/architecture.md), [Security Baseline](docs/security-baseline.md), and the [Independent Verification Engine](docs/verification-engine.md).
+
+## Independent verification
+
+Axelton Lab includes an initial, read-only verification layer for declarative execution records. It checks assertion outcomes and SHA-256 digests for evidence files without executing recorded actions. Results are classified as `VERIFIED`, `FAILED`, or `UNVERIFIED`; missing evidence never silently becomes success. See the [record schema](schemas/execution-record.schema.json) and [usage guide](docs/verification-engine.md). This is an initial integrity-checking layer, not cryptographic identity attestation or proof that a real-world action occurred.
 
 ## Development roadmap
 
