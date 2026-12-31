@@ -1,3 +1,24 @@
+# Building With Purpose. Moving Forward With Intention.
+
+Welcome to my development and innovation portfolio.
+
+Over the past several months, I've been putting considerable effort into organizing, refining, documenting, and advancing the ideas and technologies I've been developing. This work reflects a commitment to raising my professional standards, strengthening my business foundation, and creating opportunities for meaningful collaboration.
+
+As founder of **Get-It, Got It, Gone! LLC (GIGG LLC)**, my focus is on transforming original ideas into structured concepts, practical technologies, creative systems, and commercially viable opportunities.
+
+I'm continually improving how I present my work, protect intellectual property, document development, and engage with potential partners, clients, and collaborators.
+
+**Thank you for your patience as I continue elevating the quality, organization, and professional presentation of this portfolio.**
+
+I'm looking forward to connecting with people and organizations interested in thoughtful innovation, technology development, strategic partnerships, licensing, and building something with lasting value.
+
+**Progress is ongoing. The standard keeps rising.**
+
+— Eric Wesley Axelton  
+Founder | Get-It, Got It, Gone! LLC
+
+---
+
 # Axelton Lab
 
 **Human-directed AI workflow engineering and applied technology concepts.**  
