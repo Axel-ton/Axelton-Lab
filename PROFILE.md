@@ -16,7 +16,7 @@ My work focuses on turning early ideas into clearly scoped systems with explicit
 
 ## Portfolio
 
-The [GIGG LLC portfolio](PORTFOLIO.md) brings together projects at different stages of maturity. Each project should be evaluated on its own implementation, evidence, tests, dependencies, security posture, and applicable license.
+The [GIGG LLC portfolio](PORTFOLIO.md) brings together projects at different stages of maturity. The [Project Status and Evidence Matrix](PROJECT_STATUS.md) records the documentation-level assessment, known limitations, and next proof required. Each project should be evaluated on its own implementation, evidence, tests, dependencies, security posture, and applicable license.
 
 ## Collaboration
 
