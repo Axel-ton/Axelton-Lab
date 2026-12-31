@@ -1,21 +1,15 @@
-# Building With Purpose. Moving Forward With Intention.
+# Eric Wesley Axelton
 
-Welcome to my development and innovation portfolio.
+**Founder & Technical Architect | Get-It, Got It, Gone! LLC**
 
-Over the past several months, I've been putting considerable effort into organizing, refining, documenting, and advancing the ideas and technologies I've been developing. This work reflects a commitment to raising my professional standards, strengthening my business foundation, and creating opportunities for meaningful collaboration.
+I develop human-directed AI workflows, evidence and provenance tooling, applied technology concepts, and creative systems. This portfolio brings those efforts together with an emphasis on clear architecture, responsible implementation, verifiable results, and practical collaboration.
 
-As founder of **Get-It, Got It, Gone! LLC (GIGG LLC)**, my focus is on transforming original ideas into structured concepts, practical technologies, creative systems, and commercially viable opportunities.
+I have been steadily organizing, refining, documenting, and advancing this work while raising the standard of its technical and professional presentation. Thank you for your patience as that work continues.
 
-I'm continually improving how I present my work, protect intellectual property, document development, and engage with potential partners, clients, and collaborators.
+**Areas of focus:** AI workflow engineering · software integrity and verification · evidence/provenance systems · applied research · creative technology.
 
-**Thank you for your patience as I continue elevating the quality, organization, and professional presentation of this portfolio.**
-
-I'm looking forward to connecting with people and organizations interested in thoughtful innovation, technology development, strategic partnerships, licensing, and building something with lasting value.
-
-**Progress is ongoing. The standard keeps rising.**
-
-— Eric Wesley Axelton  
-Founder | Get-It, Got It, Gone! LLC
+**Business inquiries:** [LilTundraOfficial@proton.me](mailto:LilTundraOfficial@proton.me)  
+**Portfolio:** [Projects and maturity overview](PORTFOLIO.md) · [Project status and evidence matrix](PROJECT_STATUS.md) · [Commercial engagement](COMMERCIAL_ENGAGEMENT.md)
 
 ---
 
@@ -27,7 +21,9 @@ Founder | Get-It, Got It, Gone! LLC
 
 Axelton Lab is a development workspace for bounded, reviewable AI workflows. It is also the technical anchor for a broader portfolio spanning agent systems, evidence and provenance, creative technology, and applied research.
 
+- [Founder profile and professional overview](PROFILE.md)
 - [Explore the GIGG LLC portfolio](PORTFOLIO.md)
+- [Project status and evidence matrix](PROJECT_STATUS.md)
 - [Commercial licensing and partnership inquiries](COMMERCIAL_ENGAGEMENT.md)
 
 > The portfolio is founder-originated and organized under the GIGG LLC business umbrella. Legal ownership and permissions are confirmed asset by asset; existing licenses and third-party rights remain in force.
@@ -37,7 +33,7 @@ Axelton Lab is a development workspace for bounded, reviewable AI workflows. It 
 **Status:** Early scaffold / development prototype  
 **Production readiness:** Not established  
 **Target runtime:** Python 3.11+  
-**Verification:** Test suite exists; current pass status has not been verified in this documentation update.
+**Verification:** Independent execution-verification engine is proposed on [draft PR #5](https://github.com/Axel-ton/Axelton-Lab/pull/5). Its configured GitHub Actions workflow passed for commit `7e75eb28af64eb427389820f33d11d8d9e2a00ea`; the feature is not merged into the default branch.
 
 ## What it is designed to do
 
