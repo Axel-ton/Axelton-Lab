@@ -86,14 +86,19 @@ def verify_record(record: dict[str, Any], evidence_root: str | Path = ".") -> Ve
             not isinstance(assertion, dict)
             or not isinstance(assertion.get("id"), str)
             or not assertion["id"].strip()
+            or "expected" not in assertion
+            or "observed" not in assertion
             or not isinstance(assertion.get("passed"), bool)
         ):
-            findings.append(_finding("INVALID_ASSERTION", f"assertions[{index}] must contain a non-empty id and boolean passed field"))
+            findings.append(_finding("INVALID_ASSERTION", f"assertions[{index}] must contain id, expected, observed, and boolean passed fields"))
             continue
-        if assertion["passed"]:
+        independently_passed = assertion["expected"] == assertion["observed"]
+        if assertion["passed"] != independently_passed:
+            findings.append(_finding("ASSERTION_RESULT_MISMATCH", f"Assertion {assertion['id']} claimed passed={assertion['passed']} but expected/observed comparison was {independently_passed}"))
+        if independently_passed:
             passed += 1
         else:
-            findings.append(_finding("ASSERTION_FAILED", f"Assertion {assertion.get('id', index)} did not pass"))
+            findings.append(_finding("ASSERTION_FAILED", f"Assertion {assertion['id']} expected and observed values differ"))
 
     evidence = record.get("evidence")
     if not isinstance(evidence, list):
@@ -127,7 +132,7 @@ def verify_record(record: dict[str, Any], evidence_root: str | Path = ".") -> Ve
         evidence_verified += 1
 
     hard_failure = outcome == "failure" or any(
-        item["code"] in {"ASSERTION_FAILED", "EVIDENCE_HASH_MISMATCH", "UNSAFE_EVIDENCE_PATH"}
+        item["code"] in {"ASSERTION_FAILED", "ASSERTION_RESULT_MISMATCH", "EVIDENCE_HASH_MISMATCH", "UNSAFE_EVIDENCE_PATH"}
         for item in findings
     )
     complete = (
