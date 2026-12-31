@@ -1,35 +1,41 @@
 # Axelton Lab
 
-A human-directed AI copilot for cross-domain micro-action workflows, creativity, productivity, music production, metadata-driven automation, and controlled AI experimentation.
+**Human-directed AI copilot primitives for bounded, reviewable workflows.**
 
-Axelton Lab is designed to help a person turn a goal into small, reviewable actions. The system can analyze, recommend, draft, organize, and prepare. **Consequential actions remain under explicit human control.**
+Axelton Lab is a modular development workspace for turning user goals into small, understandable actions across productivity, creative work, and controlled automation. It is designed around explicit authority boundaries: recommendations and drafts are not execution permission.
 
-## Core principles
+## Project status
 
-- **Human-directed:** AI recommendations are not execution authority.
-- **Micro-action workflows:** break larger goals into bounded, understandable steps.
-- **Traceability:** preserve task inputs, proposed actions, approvals, evidence references, outputs, timestamps, and errors.
-- **Modular:** keep domain capabilities isolated and independently testable.
-- **Least privilege:** integrations receive only the permissions required for a specific operation.
-- **Safe by default:** no automatic publishing, payments, deletion, messaging, or account changes.
+**Status:** Early scaffold / development prototype  
+**Production readiness:** Not established  
+**Target runtime:** Python 3.11+  
+**Verification:** Test suite exists; current pass status has not been verified in this documentation update.
 
-## Repository map
+## What it is designed to do
 
-- `core/` — orchestration, task lifecycle, context, and workflow state.
-- `copilot/` — intent parsing, micro-actions, recommendations, and feedback.
-- `modules/` — creativity, music, metadata, and productivity boundaries.
-- `integrations/` — provider-neutral AI and external-service contracts.
-- `data/` — record schemas and storage interfaces.
-- `security/` — permission checks, secret-handling policy, and audit events.
-- `tests/` — initial behavior and permission tests.
+- Break a larger goal into bounded micro-actions.
+- Keep task state and outputs traceable.
+- Separate intent interpretation, planning, permission checks, and execution.
+- Support modular domain capabilities and provider integrations.
+- Preserve human approval for consequential actions.
+
+These are design goals. Individual capabilities should be considered implemented only when their code and tests demonstrate them.
+
+## Repository structure
+
+- `core/` — task and workflow primitives.
+- `copilot/` — intent and micro-action logic.
+- `modules/` — domain-specific capabilities.
+- `integrations/` — external-service boundaries.
+- `data/` — data structures and storage interfaces.
+- `security/` — permission and audit controls.
+- `tests/` — unit tests.
 - `docs/` — architecture and security baseline.
-- `scripts/` — reviewed developer and maintenance scripts.
-
-See [Architecture](docs/architecture.md) and [Security Baseline](docs/security-baseline.md).
+- `scripts/` — developer utilities.
 
 ## Quick start
 
-Python 3.11 or newer:
+Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
@@ -38,17 +44,34 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-The current scaffold intentionally selects no production database, AI vendor, cloud runtime, or external account integration. Those are separate implementation decisions requiring review.
+On Windows PowerShell, activate with:
 
-## Distribution and data boundary
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-This repository is a public-facing scaffold for isolated, versioned components. Do not commit private-core architecture, proprietary workflows, private datasets, signing keys, credentials, or unrelated project internals. HAKUMADI and other private systems are not dependencies of this scaffold.
+Review configuration and scripts before execution. No production database, AI provider, or external account integration is assumed by this quick start.
 
-Do not add personal, customer, or private creative data without documented rights, consent, and an explicit data-handling decision.
+## Safety model
+
+- Human approval is required before consequential external actions.
+- Integrations should receive least-privilege credentials.
+- Secrets and personal/customer data must not be committed.
+- Task proposals, approvals, execution results, and failures should be auditable.
+- A passing unit test suite is not a security certification.
+
+See [Architecture](docs/architecture.md) and [Security Baseline](docs/security-baseline.md).
+
+## Development roadmap
+
+1. Verify package installation and current test baseline (1–2 days).
+2. Complete typed task contracts and deterministic lifecycle behavior (3–5 days).
+3. Add bounded execution adapters and structured audit events (1–2 weeks).
+4. Add failure, retry, timeout, permission-denial, and recovery tests (1 week).
+5. Perform integration and security review before any production claim (separate milestone).
+
+**Provisional functional prototype estimate:** 3–5 weeks, assuming the existing scaffold is stable and scope remains limited. This is not a production deployment commitment.
 
 ## Licensing
 
-- Code and automation scripts are licensed under the MIT License in [MIT License](MIT%20License).
-- Documentation and future media/sample assets are covered by [CC BY-NC 4.0](LICENSE-CC-BY-NC.txt), where applicable.
-
-Review the relevant license before reusing repository materials.
+This repository uses a split-license arrangement. See [LICENSES.md](LICENSES.md) for the file-level scope. Do not assume the entire repository is covered by a single license.
