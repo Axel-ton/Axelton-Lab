@@ -52,7 +52,7 @@ Exit codes: `0` verified, `2` unverified, `3` failed verification, `1` record/CL
 
 ## Trust boundaries and limitations
 
-- The record is untrusted input. Treat it as a claim, not as ground truth.
+- The record is untrusted input. Treat it as a claim, not as ground truth. Version 1 recomputes equality assertions (expected == observed) and rejects a producer-supplied passed flag that disagrees.
 - SHA-256 detects mismatch against the supplied digest; it does not establish who created the file or when.
 - A digest in the same untrusted record is not an independently trusted timestamp or signature.
 - This initial implementation has no key management, signature verification, remote attestation, append-only storage, or execution sandbox.
