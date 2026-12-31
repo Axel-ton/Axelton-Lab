@@ -18,12 +18,12 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "passed"],
+        "required": ["id", "expected", "observed", "passed"],
         "properties": {
           "id": {"type": "string", "minLength": 1},
           "expected": {},
           "observed": {},
-          "passed": {"type": "boolean"}
+          "passed": {"type": "boolean", "description": "Must equal the verifier\u0027s expected == observed comparison."}
         }
       }
     },
